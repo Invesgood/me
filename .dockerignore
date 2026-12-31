@@ -1,0 +1,17 @@
+*
+!nginx.conf
+!index.html
+!404.html
+!style.css
+!common.js
+!data.js
+!home.js
+!projects.js
+!avatar.jpg
+!favicon.svg
+!og.png
+!CV_Muhamad_Deraya_Kautsar_ATS_ID.pdf
+!CV_Muhamad_Deraya_Kautsar_ATS_EN.pdf
+!logos/
+!logos/*.svg
+**/.DS_Store

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>404 — Muhamad Deraya Kautsar</title>
+<meta name="robots" content="noindex" />
+<!-- paths start with "/" because this page is served for any missing URL -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/style.css" />
+<style>
+  .nf { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; }
+  .nf__box { width: 100%; max-width: 560px; }
+  .nf__code { font: 700 clamp(64px, 18vw, 120px)/1 var(--font-display); letter-spacing: -.04em; }
+  .nf__home {
+    display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 8px;
+    background: var(--text); color: var(--panel); font: 600 14px var(--font-sans); margin-top: 24px; box-shadow: 3px 3px 0 var(--blue);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .nf__home:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--blue); }
+</style>
+</head>
+<body>
+  <main class="nf">
+    <div class="nf__box">
+      <p class="nf__code">404</p>
+      <p class="muted">Halaman yang kamu cari nggak ada.</p>
+      <a class="nf__home" href="/">Kembali ke beranda <span aria-hidden="true">→</span></a>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Muhamad Deraya Kautsar — Portfolio</title>
+<meta name="description" content="Muhamad Deraya Kautsar — Kandidat magang DevOps dan IT Infrastructure. Proyek homelab Proxmox VE, Kubernetes, CI/CD, dan cluster MySQL di Raspberry Pi." />
+<meta name="theme-color" content="#fcfcfc" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<!-- preview saat link dibagikan (WhatsApp, LinkedIn, X, Discord). Ganti domainnya kalau beda. -->
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://me.pingmylab.web.id/" />
+<meta property="og:title" content="Muhamad Deraya Kautsar — Portfolio" />
+<meta property="og:description" content="Kandidat magang DevOps dan IT Infrastructure. Proyek homelab Proxmox VE, Kubernetes, CI/CD, dan cluster MySQL di Raspberry Pi." />
+<meta property="og:image" content="https://me.pingmylab.web.id/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="canonical" href="https://me.pingmylab.web.id/" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+<script>
+  // theme: light unless the visitor picked dark before
+  try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
+</script>
+</head>
+<body>
+  <svg class="bg-net" id="bg" aria-hidden="true"></svg>
+
+  <main class="page" id="top">
+    <!-- TOP BAR -->
+    <header class="topnav">
+      <a href="index.html" class="topnav__brand"><span id="brandName"></span><span class="brand-cursor" aria-hidden="true"></span></a>
+      <div class="topnav__right">
+        <span class="clock" id="clock"></span>
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="Mode gelap" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- COVER -->
+    <header class="cover" aria-hidden="true">
+      <canvas class="cover__bin" id="coverBin"></canvas>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__top">
+        <div class="avatar" id="avatar"></div>
+        <div>
+          <h1 class="hero__name" id="heroName"></h1>
+          <p class="hero__role"><span id="heroRole"></span><span class="dot-sep" aria-hidden="true"></span><span id="heroLocation"></span></p>
+          <p class="hero__status" id="heroStatus" hidden></p>
+        </div>
+      </div>
+      <p class="hero__bio" id="heroBio"></p>
+      <div class="hero__links" id="heroLinks"></div>
+    </section>
+
+    <!-- TABS -->
+    <nav class="tabs-nav" id="tabs" aria-label="Bagian">
+      <div class="seg" id="seg">
+        <span class="seg__pill" aria-hidden="true"></span>
+        <a href="#beranda" data-tab="beranda"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Beranda</a>
+        <a href="#projects" data-tab="projects"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Proyek</a>
+        <a href="#kontak" data-tab="kontak"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Kontak</a>
+      </div>
+    </nav>
+
+    <!-- ===== TAB: BERANDA ===== -->
+    <div class="panel" data-panel="beranda">
+    <div class="gap" aria-hidden="true"></div>
+    <section class="section" id="experience" tabindex="-1">
+      <div class="section__head section__head--row">
+        <div>
+          <h2>Proyek pilihan</h2>
+        </div>
+        <a href="#projects" class="more">Semua proyek →</a>
+      </div>
+      <div class="cards" id="featuredCards"></div>
+    </section>
+    <div class="gap" aria-hidden="true"></div>
+    <section class="section" id="stack">
+      <div class="section__head section__head--row">
+        <div>
+          <h2>Keahlian teknis</h2>
+        </div>
+      </div>
+      <ul class="skills" id="skillList"></ul>
+    </section>
+    <div class="gap" aria-hidden="true"></div>
+    <section class="section" id="education">
+      <div class="section__head section__head--row">
+        <div>
+          <h2>Pendidikan &amp; pelatihan</h2>
+        </div>
+      </div>
+      <div class="edu" id="eduBox"></div>
+    </section>
+    <div class="gap" aria-hidden="true"></div>
+    <section class="cta">
+      <h2>Ada kesempatan magang di tim Anda?</h2>
+      <p>Saya mencari kesempatan magang di bidang DevOps atau IT Infrastructure.</p>
+      <div class="cta__row">
+        <a class="cta__main" id="ctaMail">Kirim email</a>
+        <button class="cta__alt" id="copyEmail" type="button" aria-live="polite">Salin alamat email</button>
+      </div>
+    </section>
+    </div>
+
+    <!-- ===== TAB: PROJECTS ===== -->
+    <div class="panel" data-panel="projects" hidden>
+    <div class="gap" aria-hidden="true"></div>
+    <!-- PAGE HEADER -->
+    <section class="pagehead">
+      <h2>Proyek</h2>
+      <p class="section__sub"><span id="projCount"></span></p>
+
+      <div class="toolbar" id="toolbar">
+        <div class="filters" id="filters" role="group" aria-label="Filter status">
+          <button class="active" data-filter="all">Semua</button>
+          <button data-filter="running">Aktif</button>
+          <button data-filter="exited">Selesai</button>
+        </div>
+        <label class="search">
+          <input id="search" type="search" aria-label="Cari proyek" placeholder="cari proyek / stack" autocomplete="off" />
+        </label>
+      </div>
+    </section>
+
+    <section class="section section--flush">
+      <div class="cards" id="cards"></div>
+      <p class="empty" id="empty" hidden>Proyek tidak ditemukan. Coba kata kunci lain.</p>
+    </section>
+    </div>
+
+    <!-- ===== TAB: KONTAK ===== -->
+    <div class="panel" data-panel="kontak" hidden>
+    <div class="gap" aria-hidden="true"></div>
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="section__head">
+        <h2>Kontak</h2>
+        <p class="section__sub">Mau ngobrol, kerja bareng, atau sekadar nanya? Hubungi saya di sini.</p>
+      </div>
+      <div class="contact-list" id="contactList"></div>
+    </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p id="copy"></p>
+      <p class="footer__links" id="footLinks"></p>
+      <a href="#top" class="footer__top">Ke atas ↑</a>
+    </footer>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="common.js"></script>
+  <script src="home.js"></script>
+  <script src="projects.js"></script>
+</body>
+</html>
